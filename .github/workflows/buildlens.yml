@@ -1,0 +1,27 @@
+name: BuildLens checks
+
+on:
+  push:
+    paths:
+      - "projects/buildlens/**"
+      - ".github/workflows/buildlens.yml"
+  pull_request:
+    paths:
+      - "projects/buildlens/**"
+      - ".github/workflows/buildlens.yml"
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: projects/buildlens
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Run analyzer tests
+        run: npm test
