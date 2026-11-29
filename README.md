@@ -1,12 +1,13 @@
 # Open Source Lab
 
-A collection of practical, documented software projects. Each project is maintained as an independent folder with its own scope, usage instructions, and tests where applicable.
+A collection of practical, documented software projects. Projects are kept in independent directories with their own scope, usage instructions, and automated checks.
 
 ## Projects
 
 | Project | Description | Status |
 |---|---|---|
-| [BuildLens](projects/buildlens/) | Offline Android/Gradle build-log analyzer with actionable diagnostics | v1.0.0 |
+| [BuildLens](projects/buildlens/) | Offline Android/Gradle build-log analyzer | v1.0.0 |
+| [RepoDoctor](projects/repodoctor/) | Local repository hygiene scanner for documentation, tests, large files, and selected credential patterns | v1.0.0 |
 
 ## Principles
 
@@ -14,11 +15,3 @@ A collection of practical, documented software projects. Each project is maintai
 - No telemetry or network dependency unless explicitly documented.
 - Clear setup instructions and reproducible checks.
 - Respect upstream licenses when evaluating or adapting third-party projects.
-
-## Contributing
-
-Issues and pull requests are welcome. Keep changes focused, document behavior, and add tests for new analyzer rules.
-
-## License
-
-The original code in this repository is released under the MIT License. Third-party components, if added later, retain their own licenses.
