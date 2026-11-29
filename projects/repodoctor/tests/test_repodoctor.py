@@ -9,8 +9,12 @@ class RepoDoctorTests(unittest.TestCase):
         (root / "README.md").write_text("# Demo\n", encoding="utf-8")
         (root / "LICENSE").write_text("MIT\n", encoding="utf-8")
         (root / ".gitignore").write_text("*.pyc\n", encoding="utf-8")
-        (root / "tests").mkdir()
-        (root / "tests" / "test_demo.py").write_text("def test_ok(): pass\n", encoding="utf-8")
+        workflows = root / ".github" / "workflows"
+        workflows.mkdir(parents=True)
+        (workflows / "checks.yml").write_text("name: checks\n", encoding="utf-8")
+        tests = root / "tests"
+        tests.mkdir()
+        (tests / "test_demo.py").write_text("def test_ok(): pass\n", encoding="utf-8")
 
     def test_clean_repo_has_no_baseline_findings(self):
         with tempfile.TemporaryDirectory() as tmp:
