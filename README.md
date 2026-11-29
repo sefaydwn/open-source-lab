@@ -7,7 +7,7 @@ A collection of practical, documented software projects. Projects are kept in in
 | Project | Description | Status |
 |---|---|---|
 | [BuildLens](projects/buildlens/) | Offline Android/Gradle build-log analyzer | v1.0.0 |
-| [RepoDoctor](projects/repodoctor/) | Local repository hygiene scanner for documentation, tests, large files, and selected credential patterns | v1.0.0 |
+| [RepoDoctor](projects/repodoctor/) | Local repository hygiene scanner for documentation, tests, large files, and selected credential patterns | v1.0.0 |\n| [CommitCraft](projects/commitcraft/) | Conventional Commit validator and Git changelog generator | v1.0.0 |
 
 ## Principles
 
