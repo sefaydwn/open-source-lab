@@ -1,17 +1,28 @@
-# Open Source Lab
+# TXCZ Android Projector Security Audit
 
-A collection of practical, documented software projects. Projects are kept in independent directories with their own scope, usage instructions, and automated checks.
+**Status:** Preliminary, evidence-led investigation  
+**Last updated:** 2026-12-18  
+**Scope:** One RK3326-based TXCZ Android 12 projector examined by its owner.
 
-## Projects
+This project documents a read-only security investigation into a TXCZ projector firmware image and its preinstalled software. It is intended to help other owners identify comparable indicators without assuming that every TXCZ device is infected.
 
-| Project | Description | Status |
-|---|---|---|
-| [BuildLens](projects/buildlens/) | Offline Android/Gradle build-log analyzer | v1.0.0 |
-| [RepoDoctor](projects/repodoctor/) | Local repository hygiene scanner for documentation, tests, large files, and selected credential patterns | v1.0.0 |\n| [CommitCraft](projects/commitcraft/) | Conventional Commit validator and Git changelog generator | v1.0.0 |
+## Current assessment
 
-## Principles
+- A file at `/system/bin/daemon12138` on the examined device was reported to have the same SHA-256 as a previously collected ARM Android sample associated with the GreedyRat malware family in external threat-intelligence material.
+- The init configuration contains a service entry for that binary. The observed init logs repeatedly show execution failing with `Permission denied` and exit status 127 because the file had mode `0000`.
+- These observations establish a strong artifact match and attempted service launches. They do **not** establish that this daemon successfully executed, that it maintained a command-and-control connection, or that every TXCZ projector is affected.
+- The TXBOX application contains code-level indicators for device registration, task models, APK install/uninstall event handling, shell utilities, log collection, and TLS trust-all helper classes. Presence of these classes does not prove that each capability is used or that the app is malicious.
 
-- Useful functionality over repository-count inflation.
-- No telemetry or network dependency unless explicitly documented.
-- Clear setup instructions and reproducible checks.
-- Respect upstream licenses when evaluating or adapting third-party projects.
+## Contents
+
+- [Evidence and confidence levels](docs/findings.md)
+- [Read-only reproduction guide](docs/reproduction.md)
+- [Safety and disclosure guidance](docs/safety.md)
+
+## Handling policy
+
+No device serial numbers, MAC addresses, local IP addresses, account data, private logs, APKs, or executable malware samples are published here. Hashes and sanitized technical observations are preferred. Do not execute the suspicious binary or change its permissions as part of verification.
+
+## Contributions
+
+Reports from other owners are welcome if they include device/board identifiers, firmware properties, exact commands, timestamps, and sanitized outputs. Clearly distinguish direct observations from assumptions. Do not upload personal data or proprietary firmware without permission.
